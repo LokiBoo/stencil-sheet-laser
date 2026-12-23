@@ -1,0 +1,17 @@
+Planner's notes, week 48 (23 to 27 November)
+
+I keep my own spreadsheet beside the system (planner.xlsx). Every morning I walk the laser and packing, ask what was cut and look at the rack. The system's list does not match what I see there, so the spreadsheet is what I invoice from.
+
+2600470. The customer cancelled on Tuesday at 10:40. I phoned the laser at 10:45 and told the day shift. It was nested on the Tuesday night sheet and the night shift cut it. It is on the rack now. The system has no way to mark an order as cancelled. I do not know whether we charge them, scrap it or keep it in case they order again.
+
+On Wednesday morning the system showed four scrapped stencils on PL2600120. Lenka says only 2600457-02 was bad.
+
+Radek told me at the handover on Wednesday that 2600449 came out badly on PL2600121. Pavel recut it on Thursday. Nothing in the system shows the recut.
+
+2600441. The customer sent a changed aperture on Wednesday morning, after we had packed the stencil. The floor cut a new one on Wednesday night. The first one is still in its box. Someone has to decide what we bill.
+
+Most orders in the system show as released or in progress when they are packed and waiting for me. Several do not show up at all.
+
+Each morning I need three lists. Orders I can invoice. Orders that can go to packing. Orders where someone has to do something, and who.
+
+Hana, planning

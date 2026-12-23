@@ -1,0 +1,22 @@
+From engineering, about the second laser for the new plant
+
+The new plant gets a second stencil laser in March, from a different maker. Its controller has an OPC UA server. The maker sent this list of what it offers. We have not connected to it yet.
+
+Node                          Type        Notes
+Machine.State                 enum        Idle, Loading, Running, Paused, Aborted, Error
+Job.Name                      string      the nest file, as the operator loaded it
+Job.ExternalReference         string      free text, 64 characters, writable by a client until the job starts
+Job.ParameterSet              string      cut settings, for example SS_0130_STD
+Job.PartsPlanned              uint16
+Job.PartsDone                 uint16
+Job.CurrentPart               string      part name, empty between parts
+Alarms                        events      code, text, time. The server keeps the last 100
+
+What the maker told us on the phone:
+
+- The server gives current values and alarm events. It keeps no history of values. If a client is not connected, it misses the changes.
+- The controller's clock is set from the network by NTP.
+- It writes no log file we can read.
+- A barcode reader on the loading table is an option, 1 400 EUR. It writes the scanned code into Job.ExternalReference.
+
+The first laser stays, so both will run side by side at the new plant.

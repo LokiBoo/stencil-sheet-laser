@@ -1,0 +1,9 @@
+From the electrical test team
+
+We ship each customer's boards and their stencil in one box. When boards pass electrical test we look the stencil up in the station service, to see whether it is cut and packed.
+
+Since the sheets came in, most stencils have no record. We raised it on 18 November. The answer we got was that operators scan the first traveller on a sheet and book the whole sheet to it, so the other orders on the sheet get no events.
+
+This week it happened again. 2600455 passed test on Thursday morning. The service listed its stencil as released, not cut. We walked to packing and it was there, cut on PL2600122 on Wednesday night.
+
+We do not need laser details. For an order we need to know whether its stencil is ready to ship, and if not, when it will be and who to ask.

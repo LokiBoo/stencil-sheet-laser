@@ -1,0 +1,48 @@
+
+=== The planner, Tuesday 08:00: four can be packed, one needs a recut
+
+Due     Order    Customer             Status                       Stencils
+04.12.  2600901  Alfa                 ready for packing            -01 cut
+04.12.  2600902  Beta                 ready for packing            -01 cut
+04.12.  2600903  Gama                 needs recut                  -01 needs recut
+                 > Laser: recut -01
+04.12.  2600904  Delta                ready for packing            -01 cut
+04.12.  2600905  Omega                ready for packing            -01 cut
+
+5 orders. 1 needs recut, 4 ready for packing.
+
+=== The planner, Wednesday 13:00: all five are finished
+
+Due     Order    Customer             Status                       Stencils
+04.12.  2600901  Alfa                 finished                     -01 packed
+04.12.  2600902  Beta                 finished                     -01 packed
+04.12.  2600903  Gama                 finished                     -01 packed
+04.12.  2600904  Delta                finished                     -01 packed
+04.12.  2600905  Omega                finished                     -01 packed
+
+5 orders. 5 finished.
+
+=== Quality, a year later: how was 2600903-01 made?
+
+2600903  Gama  finished
+
+2600903-01  packed  (ordered 130 µm, planned on PL2600901)
+  Cut 1
+    Sheet      PL2600901, cut 01.12.2026 07:30 [JOBLOG_20261201.csv:5]
+    Foil, µm   laser 130 [JOBLOG_20261201.csv:5], operator 130 [event 2], ordered 130 [orders.csv]
+    Operator   started by Jana [event 2], ended by Jana [event 8]
+    Warnings   none
+    Outcome    bad: Jana, 01.12. 07:25, Sheet flex [event 5]
+    Packed     no scan matched
+    Engraving  2600903_01 01.12.26
+    Same run   2600901-01 (Alfa), 2600902-01 (Beta), 2600904-01 (Delta), 2600905-01 (Omega)
+  Cut 2
+    Sheet      PL2600902, cut 02.12.2026 09:08 [JOBLOG_20261202.csv:4]
+    Foil, µm   laser 130 [JOBLOG_20261202.csv:4], operator 130 [event 16], ordered 130 [orders.csv]
+    Operator   started by Petr [event 16], ended by Petr [event 19]
+    Warnings   none
+    Outcome    usable
+    Replaces   cut 1 on PL2600901
+    Packed     Eva, 02.12. 13:00 [event 20], inferred: the only good cut waiting then
+    Engraving  2600903_01 02.12.26
+    Same run   nothing else

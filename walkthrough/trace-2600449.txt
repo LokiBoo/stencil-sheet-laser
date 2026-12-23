@@ -1,0 +1,24 @@
+2600449  Metuje Lighting  needs a person
+
+2600449-01  cut  (ordered 130 µm, planned on PL2600121)
+  Cut 1
+    Sheet      PL2600121, cut 25.11.2026 06:55 [JOBLOG_20261125.csv:6]
+    Foil, µm   laser 130 [JOBLOG_20261125.csv:6], operator 130 [event 57], ordered 130 [orders.csv]
+    Operator   started by Radek [event 57], ended by Radek [event 68]
+    Warnings   W310 Fiducial not found, manual alignment [JOBLOG_20261125.csv:6]
+    Outcome    usable, open: first-cut
+    Packed     no scan matched
+    Engraving  2600449_01 25.11.26
+    Same run   2600436-01 (Vydra Power), 2600451-01 (Tichá Elektro), 2600457-03 (Sázava Robotics)
+  Cut 2
+    Sheet      PL2600123, cut 26.11.2026 07:30 [JOBLOG_20261126.csv:9]
+    Foil, µm   laser 130 [JOBLOG_20261126.csv:9], operator 130 [event 83], ordered 130 [orders.csv]
+    Operator   started by Pavel [event 83], ended by Pavel [event 104]
+    Warnings   none
+    Outcome    usable
+    Replaces   cut 1 on PL2600121
+    Packed     no scan matched
+    Engraving  2600449_01 26.11.26
+    Same run   2600450-01 (Otava Assembly), 2600457-04 (Sázava Robotics), 2600459-01 (Polná Devices), 2600461-01 (Kamenec Audio)
+  Record: packed, but more than one cut fits: Ivana, 27.11. 07:06 [event 143]
+  OPEN first-cut, Whoever ran the first cut: cut more than once, and the earlier cut was never judged: bad or spare? (first cut on PL2600121)

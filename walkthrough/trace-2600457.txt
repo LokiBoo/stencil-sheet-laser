@@ -1,0 +1,89 @@
+2600457  Sázava Robotics  needs a person
+
+2600457-01  packed  (ordered 130 µm, planned on PL2600118)
+  Cut 1
+    Sheet      PL2600118, cut 23.11.2026 06:38 [JOBLOG_20261123.csv:10]
+    Foil, µm   laser 130 [JOBLOG_20261123.csv:10], operator 130 [event 4], ordered 130 [orders.csv]
+    Operator   started by Radek [event 4], ended by Radek [event 13]
+    Warnings   none
+    Outcome    usable
+    Packed     Ivana, 27.11. 07:08 [event 145]
+    Engraving  2600457_01 23.11.26
+    Same run   2600431-01 (Svitava Test), 2600433-01 (Jizera Controls), 2600436-01 (Vydra Power), 2600438-01 (Lužnice Sensors)
+
+2600457-02  cut  (ordered 130 µm, planned on PL2600120)
+  Cut 1
+    Sheet      PL2600120, cut 24.11.2026 21:55 [JOBLOG_20261124.csv:13]
+    Foil, µm   laser 130 [JOBLOG_20261124.csv:13], operator 130 [event 43], ordered 130 [orders.csv]
+    Operator   started by Lenka [event 43], ended by Lenka [event 54]
+    Warnings   W102 Focus height deviation 0,18 mm [JOBLOG_20261124.csv:13]
+    Outcome    bad: Lenka, 24.11. 22:20, Sheet flex [event 51]
+    Packed     no scan matched
+    Engraving  2600457_02 24.11.26
+    Same run   2600445-01 (Brdy Elektronik), 2600447-01 (Ferrit Labs), 2600448-01 (Orlice Sensor), 2600470-01 (Polná Devices)
+  Cut 2
+    Sheet      PL2600124, cut 26.11.2026 10:28 [JOBLOG_20261126.csv:18]
+    Foil, µm   laser 150 [JOBLOG_20261126.csv:18], operator 150 [event 107], ordered 130 [orders.csv]
+    Operator   started by Pavel [event 107], ended by Pavel [event 118]
+    Warnings   none
+    Outcome    usable, open: foil
+    Replaces   cut 1 on PL2600120
+    Packed     no scan matched
+    Engraving  2600457_02 26.11.26
+    Same run   2600457-04 (Sázava Robotics), 2600462-01 (Lužnice Sensors), 2600463-01 (Lumenka Drives), 2600464-01 (Morava Metering)
+  OPEN foil, Engineering: the foil on record differs from the order: accept it? (150 µm on PL2600124, ordered 130)
+
+2600457-03  packed  (ordered 130 µm, planned on PL2600121)
+  Cut 1
+    Sheet      PL2600121, cut 25.11.2026 06:45 [JOBLOG_20261125.csv:5]
+    Foil, µm   laser 130 [JOBLOG_20261125.csv:5], operator 130 [event 57], ordered 130 [orders.csv]
+    Operator   started by Radek [event 57], ended by Radek [event 68]
+    Warnings   W102 Focus height deviation 0,09 mm [JOBLOG_20261125.csv:5]
+    Outcome    usable, open: warning
+    Packed     Ivana, 27.11. 07:10 [event 147]
+    Engraving  2600457_03 25.11.26
+    Same run   2600436-01 (Vydra Power), 2600449-01 (Metuje Lighting), 2600451-01 (Tichá Elektro)
+  OPEN warning, Quality: cut with a laser warning: may it ship? (W102: Focus height deviation 0,09 mm)
+
+2600457-04  cut  (ordered 130 µm, planned on PL2600123)
+  Cut 1
+    Sheet      PL2600123, cut 26.11.2026 06:53 [JOBLOG_20261126.csv:6]
+    Foil, µm   laser 130 [JOBLOG_20261126.csv:6], operator 130 [event 83], ordered 130 [orders.csv]
+    Operator   started by Pavel [event 83], ended by Pavel [event 104]
+    Warnings   W102 Focus height deviation 0,21 mm [JOBLOG_20261126.csv:6]
+    Outcome    bad: Pavel, 26.11. 07:06, Sheet flex [event 95]
+    Packed     no scan matched
+    Engraving  2600457_04 26.11.26 - SAME AS CUT 2, so it cannot tell them apart
+    Same run   2600449-01 (Metuje Lighting), 2600450-01 (Otava Assembly), 2600459-01 (Polná Devices), 2600461-01 (Kamenec Audio)
+  Cut 2
+    Sheet      PL2600124, cut 26.11.2026 10:38 [JOBLOG_20261126.csv:19]
+    Foil, µm   laser 150 [JOBLOG_20261126.csv:19], operator 150 [event 107], ordered 130 [orders.csv]
+    Operator   started by Pavel [event 107], ended by Pavel [event 118]
+    Warnings   none
+    Outcome    usable, open: foil
+    Replaces   cut 1 on PL2600123
+    Packed     no scan matched
+    Engraving  2600457_04 26.11.26 - SAME AS CUT 1, so it cannot tell them apart
+    Same run   2600457-02 (Sázava Robotics), 2600462-01 (Lužnice Sensors), 2600463-01 (Lumenka Drives), 2600464-01 (Morava Metering)
+  OPEN foil, Engineering: the foil on record differs from the order: accept it? (150 µm on PL2600124, ordered 130)
+
+2600457-05  packed  (ordered 130 µm, planned on PL2600125)
+  Cut 1
+    Sheet      PL2600125, cut 26.11.2026 19:36 [JOBLOG_20261126.csv:26]
+    Foil, µm   laser 130 [JOBLOG_20261126.csv:26], operator 130 [event 128], ordered 130 [orders.csv]
+    Operator   started by Lenka [event 128], ended by Lenka [event 134]
+    Warnings   none
+    Outcome    usable
+    Packed     Ivana, 27.11. 07:11 [event 149]
+    Engraving  2600457_05 26.11.26
+    Same run   2600465-01 (Hostýn Embedded), 2600466-01 (Svitava Test), 2600466-02 (Svitava Test)
+
+2600457-06  unknown number  (not in the order book)
+  No cut in this log.
+  Record: packed under this number: Ivana, 27.11. 07:09 [event 146]
+  OPEN number, Shift lead: this number is not in the order book: which stencil is it?
+
+2600457-07  unknown number  (not in the order book)
+  No cut in this log.
+  Record: packed under this number: Ivana, 27.11. 07:11 [event 148]
+  OPEN number, Shift lead: this number is not in the order book: which stencil is it?

@@ -1,0 +1,22 @@
+From plant IT, about the laser's own computer
+
+The laser comes with its own controller PC from the maker. It runs Windows 10 IoT and is under the maintenance contract. The maker does not allow us to install anything on it. If we do, the warranty on the controller ends.
+
+The controller writes a job log, one file per day, in C:\Laser\Log. Nobody here has ever read it. On Friday morning I copied the folder onto a USB stick, and that copy is data/laser/. The laser was cutting when I copied it.
+
+The PC was not on our network. On Wednesday morning we joined it to the domain, so that the log folder can be shared read-only as \\LASER01\Log. Joining it restarted the controller software. The share works from the office, but the laser's network point drops now and then when the crane runs.
+
+Every shift uses the same Windows login on the controller, obsluha.
+
+The maker's description of the log is one page in German. What I took from it:
+
+- One line per event, separated by semicolons, in the controller's Windows code page.
+- A job is a nest file, one steel sheet's layout. Our CAM operator names it after the sheet.
+- A part is one stencil in the nest. The CAM operator names each part after its traveller, with an underscore.
+- An operator can add a part from the controller's library to a nest before starting it. That is NEST_EDIT.
+- The laser engraves each stencil's part name and the controller's date on its frame edge, for example 2600431_01 23.11.26.
+- PART_DONE means the laser finished cutting that part. W codes are warnings, and the laser carries on. E codes stop the job.
+- Thickness_mm comes from the parameter set the operator picks. The laser does not measure the sheet.
+- SYS_START is the controller software starting. SYS_TIME is the clock being changed.
+
+Tomáš

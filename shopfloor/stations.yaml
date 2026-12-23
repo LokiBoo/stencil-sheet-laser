@@ -1,0 +1,108 @@
+# The stations of the stencil line.
+#
+# Read on every call, so an edit takes effect on the next scan. Draw a
+# station's sequence with: uv run python -m shopfloor.stations laser
+#
+# Per station:
+#   slug                 Written to events as station_id.
+#   name                 Shown on the station screen.
+#   require_operator     true: an operator logs in with their badge before
+#                        anything is recorded.
+#   idle_logout_seconds  The screen logs the operator out after this long with
+#                        no scan or tap. 0 turns the timeout off.
+#   scan_every_stencil   Laser only. After Start the screen asks for the
+#                        traveller of every stencil on the sheet, then Done.
+#                        Complete is offered only after Done.
+#   actions              The buttons offered once something is scanned.
+#     event_status       Written to the event.
+#     label              Button text. The screen shows it in Czech.
+#     scope              sheet: recorded against a sheet. traveller: against
+#                        one stencil's traveller. any: either.
+#     after              Optional. The steps this action may directly follow,
+#                        for the same sheet or the same traveller. "start"
+#                        means it has no steps here yet. An action with no
+#                        "after" is allowed any time and is not a step.
+#     reasons            Optional. Quick-select reasons, sent as
+#                        payload.reason. The operator may also type one.
+#     stock              Optional. The sheet stock the action moves, written
+#                        to the ledger with the event.
+#       item             A sheet type, "ask" (the operator picks the type,
+#                        sent as payload.item) or "held" (whatever the sheet
+#                        holds at "from").
+#       quantity         A number of sheets, or "all" (everything the sheet
+#                        holds at "from").
+#       from, to         Locations: stores, wip, scrap, consumed, ...
+#       reason           issue, consume, scrap, transfer, receipt or adjust.
+
+stations:
+  - slug: laser
+    name: Laser
+    require_operator: true
+    idle_logout_seconds: 300
+    scan_every_stencil: false
+    actions:
+      - event_status: laser.start
+        label: Start sheet
+        scope: sheet
+        after: [start, laser.scrap-sheet]
+        # The operator picks the sheet type. One sheet goes from stores to the laser.
+        stock: {item: ask, quantity: 1, from: stores, to: wip, reason: issue}
+      - event_status: laser.scan
+        label: Scan stencil
+        scope: traveller
+        # A recut after a scrap or a restart is scanned onto its new sheet.
+        after: [start, laser.scrap, laser.restart]
+      - event_status: laser.stencils-scanned
+        label: Done
+        scope: sheet
+        after: [laser.start]
+      - event_status: laser.complete
+        label: Complete sheet
+        scope: sheet
+        after: [laser.start, laser.stencils-scanned]
+        stock: {item: held, quantity: all, from: wip, to: consumed, reason: consume}
+      - event_status: laser.problem
+        label: Report problem
+        scope: any
+        reasons: [Machine error, Program error, Sheet flex, Bad cut, Other]
+      - event_status: laser.scrap
+        label: "Scrap: put it in the bin"
+        scope: traveller
+        # The laser says what was cut, so no scan is needed first. Names the sheet.
+        after: [start, laser.scan, laser.scrap, laser.restart]
+        reasons: [Machine error, Program error, Sheet flex, Bad cut, Other]
+      - event_status: laser.scrap-sheet
+        label: Scrap sheet
+        scope: sheet
+        after: [laser.start, laser.stencils-scanned]
+        reasons: [Machine error, Program error, Sheet flex, Bad cut, Other]
+        stock: {item: held, quantity: all, from: wip, to: scrap, reason: scrap}
+      # Run a completed stencil again. payload.previous says what happened to
+      # the first one: scrap, or kept.
+      - event_status: laser.restart
+        label: Restart order
+        scope: traveller
+        after: [start, laser.scan, laser.scrap, laser.restart]
+        reasons: [Customer change, Damaged after completion, Wrong sheet type, Other]
+
+  - slug: packing
+    name: Packing
+    require_operator: true
+    idle_logout_seconds: 300
+    actions:
+      - event_status: packing.pack
+        label: Packed
+        scope: traveller
+      - event_status: packing.problem
+        label: Report problem
+        scope: traveller
+        reasons: [Damaged, Missing traveller, Other]
+
+  # Decisions made away from the floor: uv run python -m shopfloor.decide
+  - slug: office
+    name: Office
+    require_operator: true
+    actions:
+      - event_status: office.decision
+        label: Record a decision
+        scope: any
